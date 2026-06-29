@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Feedback Form | LutongBayan Restaurant</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background-color: #fdf6f0;
+      color: #1a1a1a;
+      padding: 2rem;
+    }
+
+    header {
+      background-color: #7b2d00;
+      color: white;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      border-bottom: 4px solid #f0a500;
+    }
+
+    header p.org-tag {
+      font-size: 11px;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #f0a500;
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    header p.sub {
+      font-size: 14px;
+      color: #f5c88a;
+      font-family: Arial, sans-serif;
+    }
+
+    form {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .section {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #e8d5c4;
+      border-top: 3px solid #7b2d00;
+    }
+
+    h2 {
+      font-size: 11px;
+      font-family: Arial, sans-serif;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    p.instruction {
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      color: #555;
+      margin-bottom: 0.75rem;
+    }
+
+    label {
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 9px 12px;
+      margin-top: 6px;
+      margin-bottom: 1rem;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background-color: #fffaf6;
+      color: #1a1a1a;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #7b2d00;
+      background-color: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .radio-group,
+    .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 0.5rem;
+    }
+
+    .radio-group label,
+    .check-group label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .radio-group input,
+    .check-group input {
+      width: 16px;
+      height: 16px;
+      accent-color: #7b2d00;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 1rem;
+    }
+
+    input[type="submit"] {
+      flex: 1;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      background-color: #7b2d00;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #5e2200;
+    }
+
+    input[type="reset"] {
+      flex: 1;
+      padding: 11px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      background-color: white;
+      color: #7b2d00;
+      border: 1px solid #7b2d00;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    input[type="reset"]:hover {
+      background-color: #fdf0e8;
+    }
+
+    #toast {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 12px 16px;
+      background-color: #e0f7ea;
+      color: #1b5e38;
+      border: 1px solid #a5d6b5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+      color: #aaa;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="org-tag">LutongBayan Restaurant</p>
+    <h1>Customer Feedback Form</h1>
+    <p class="sub">We would love to hear from you. Your feedback helps us serve you better.</p>
+  </header>
+
+  <form id="feedbackForm" onreset="handleReset()">
+
+    <!-- 1. Basic Personal Information -->
+    <div class="section">
+      <h2>Personal Information</h2>
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="e.g. Maria Santos" required>
+
+      <label for="gender">Gender</label>
+      <div class="radio-group" style="margin-bottom: 1rem;">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+      </div>
+
+      <label for="ageGroup">Age</label>
+      <select id="ageGroup" name="ageGroup" required>
+        <option value="" disabled selected>Select your age...</option>
+        <option value="Under 18">Under 18</option>
+        <option value="18-25">18-25</option>
+        <option value="26-35">26-35</option>
+        <option value="36-45">36-45</option>
+        <option value="46 and above">46 and above</option>
+      </select>
+    </div>
+
+    <!-- 2. Multiple-Choice (Radio Buttons) -->
+    <div class="section">
+      <h2>Dining Experience</h2>
+      <p class="instruction">How did you dine with us today?</p>
+      <div class="radio-group">
+        <label><input type="radio" name="dining" value="Dine-in"> Dine-in</label>
+        <label><input type="radio" name="dining" value="Take-out"> Take-out</label>
+        <label><input type="radio" name="dining" value="Delivery"> Delivery</label>
+        <label><input type="radio" name="dining" value="Online Order (GrabFood / Foodpanda)"> Online Order (GrabFood / Foodpanda)</label>
+      </div>
+    </div>
+
+    <!-- 3. Checkbox Selections -->
+    <div class="section">
+      <h2>What Did You Enjoy?</h2>
+      <p class="instruction">Which aspects of your visit stood out? (select all that apply)</p>
+      <div class="check-group">
+        <label><input type="checkbox" name="enjoyed" value="Food quality and taste"> Food quality and taste</label>
+        <label><input type="checkbox" name="enjoyed" value="Speed and quality of service"> Speed and quality of service</label>
+        <label><input type="checkbox" name="enjoyed" value="Restaurant ambiance and cleanliness"> Restaurant ambiance and cleanliness</label>
+        <label><input type="checkbox" name="enjoyed" value="Value for money"> Value for money</label>
+        <label><input type="checkbox" name="enjoyed" value="Friendly and helpful staff"> Friendly and helpful staff</label>
+      </div>
+    </div>
+
+    <!-- 4. Dropdown Menu -->
+    <div class="section">
+      <h2>Overall Satisfaction</h2>
+      <label for="satisfaction">How would you rate your overall experience at LutongBayan?</label>
+      <select id="satisfaction" name="satisfaction" required>
+        <option value="" disabled selected>Select a rating...</option>
+        <option value="Excellent">Excellent</option>
+        <option value="Good">Good</option>
+        <option value="Average">Average</option>
+        <option value="Below Expectations">Below Expectations</option>
+        <option value="Poor">Poor</option>
+      </select>
+    </div>
+
+    <!-- 5. Additional Feedback -->
+    <div class="section">
+      <h2>Additional Feedback</h2>
+      <label for="comments">Any comments, suggestions, or concerns you would like to share</label>
+      <textarea id="comments" name="comments" placeholder="Tell us about your experience at LutongBayan..."></textarea>
+    </div>
+
+    <!-- 6. Form Buttons -->
+    <div class="btn-row">
+      <input type="submit" value="Submit Feedback">
+      <input type="reset" value="Clear Form">
+    </div>
+
+    <p id="toast">Thank you for your feedback! We look forward to serving you again at LutongBayan.</p>
+
+  </form>
+
+  <footer>
+    <p>LutongBayan Restaurant -- Customer Feedback -- 2026</p>
+  </footer>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+
+      fetch('https://script.google.com/macros/s/AKfycbwnp_Z7661qWghyZuMV_lLnVbqNARV-u0_sGE9WYaphxp8xxATIG_AXSAco75TD3wXg0Q/exec', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => {
+        document.getElementById('toast').style.display = 'block';
+        document.getElementById('feedbackForm').reset();
+      })
+      .catch(error => {
+        alert('Something went wrong. Please try again.');
+      });
+    });
+
+    function handleReset() {
+      document.getElementById('toast').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
